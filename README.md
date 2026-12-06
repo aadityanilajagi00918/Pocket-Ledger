@@ -246,8 +246,8 @@ As the problem statement asks, every tool used is listed here.
 Download or clone the repository and double-click `index.html`. It opens in any modern browser (Chrome, Edge, Firefox or Safari) on a laptop or phone.
 
 ```bash
-git clone ADD-REPO-URL-HERE
-cd ADD-REPO-FOLDER-HERE
+git clone https://github.com/aadityanilajagi00918/Pocket-Ledger.git
+cd Pocket-Ledger
 ```
 
 **Option 2: run a local server**
