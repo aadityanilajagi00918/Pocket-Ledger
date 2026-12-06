@@ -226,6 +226,7 @@ As the problem statement asks, every tool used is listed here.
 * **Libraries and frameworks:** none. No CDNs, packages or external fonts.
 * **GitHub and GitHub Pages:** code hosting and the live link.
 * **Google Chrome with Playwright:** used to capture the screenshots in this README.
+* **Gemini:**Used to create the logo of the app.
 
 <!-- Add any other tool you used, such as a video editor, a screen recorder, or the tool used to make the logo. -->
 
