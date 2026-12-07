@@ -6922,6 +6922,8 @@ html.a11y-calm .confetti { display: none; }
     check("Audit C1: off-topic date question gets the scope reply", guardOffTopic(parseQuestion("who won the cricket match yesterday?"), "who won the cricket match yesterday?").intent, "off_topic");
     check("Audit C2: Hinglish save question", parseQuestion("paise kaise bachaun?").intent, "faster_goal");
     check("Audit C2: Hinglish this week", [parseQuestion("is hafte kitna kharcha hua?").intent, parseQuestion("aaj kitna kharch kiya?").intent], ["spend_period", "spent_today"]);
+    check("Hinglish: saving tips and save a day", ["paisa bachane ke tips do", "bachat kaise karu?", "kitna save karna chahiye roz?", "roz kitna bachana hai?"].map((x) => parseQuestion(x).intent),
+      ["faster_goal", "faster_goal", "goal_need", "goal_need"]);
     check("Audit C3: typos spnd and fod", [parseQuestion("how much did i spnd on fod").intent, parseQuestion("how much did i spnd on fod").category], ["category_spend", "food"]);
     check("Audit C4: rephrasings", ["am I saving enough?", "what is my biggest expense?", "how much did I spend today?", "how many days left for my goal?"].map((x) => parseQuestion(x).intent),
       ["savings_rate", "biggest_one", "spent_today", "goal_days"]);
@@ -10398,11 +10400,13 @@ html.a11y-calm .confetti { display: none; }
   const HINGLISH_PHRASES = Object.freeze([
     [" is hafte ", " this week "], [" iss hafte ", " this week "], [" pichle hafte ", " last week "], [" pichhle hafte ", " last week "],
     [" is mahine ", " this month "], [" iss mahine ", " this month "], [" pichle mahine ", " last month "], [" pichhle mahine ", " last month "],
+    [" har din ", " a day "], [" har roz ", " a day "], [" roz ka ", " a day "],
     [" kitne paise bache ", " how much money left "], [" kitna bacha ", " how much left "], [" kitne bache ", " how much left "]
   ]);
   const HINGLISH_WORDS = Object.freeze({
     paise: "money", paisa: "money", paisay: "money", pese: "money", paiso: "money", rupaye: "rupees", rupay: "rupees",
-    bachana: "save", bachaun: "save", bachau: "save", bachao: "save", bachaon: "save", bachaoon: "save", bachaaun: "save", bachaye: "save", bachayein: "save", bachat: "savings",
+    bachana: "save", bachaun: "save", bachau: "save", bachao: "save", bachaon: "save", bachaoon: "save", bachaaun: "save", bachaye: "save", bachayein: "save", bachat: "save", bachane: "save", bachaane: "save", bachaana: "save", bachaoge: "save",
+    roz: "a day", rozana: "a day", chahiye: "should", chaiye: "should", chahie: "should",
     bacha: "left", bache: "left", bachi: "left",
     kharcha: "spend", kharch: "spend", kharche: "spend", kharchaa: "spend", kharchey: "spend", kharchi: "spend",
     kitna: "how much", kitne: "how much", kitni: "how much", kaise: "how to", kese: "how to", kya: "what",
@@ -10444,6 +10448,8 @@ html.a11y-calm .confetti { display: none; }
   function auditIntent(text, has, range) {
     const worry = has(["stressed", "stress", "worried", "worry", "worrying", "anxious", "anxiety", "scared", "afraid", "tension", "tensed", "upset", "panic", "panicking", "overwhelmed", "feel bad", "feeling bad", "feel sad", "feeling sad", "depressed", "helpless"]);
     if (worry && !has(["how much", "what do", "cost", "costs", "spend when", "spent when", "spending when", "mood", "moods", "tag", "tagged"])) return "money_worry";
+    if (has(["save", "saving", "savings"]) && has(["tips", "tip", "how to", "ways", "way to", "ideas", "advice"]) && !has(["a day", "per day", "each day", "how much"]) && !matchTipTopic(text)) return "faster_goal";
+    if (has(["save", "saving"]) && has(["a day", "per day", "each day", "every day"]) && has(["how much", "should"])) return "goal_need";
     if (has(["saving enough", "save enough", "am i saving", "saving well", "saving too little", "saving less"])) return "savings_rate";
     if (has(["biggest expense", "largest expense", "biggest single", "most expensive thing", "most expensive purchase", "biggest purchase", "largest purchase", "biggest buy", "costliest thing"]) && !has(["category", "categories"])) return "biggest_one";
     if (has(["days left", "days are left", "days remaining", "days do i have", "how many days"]) && has(["goal", "goals", "target", "deadline"]) && !has(["how many days until", "how many days to"])) return "goal_days";
