@@ -3,6 +3,7 @@
 </p>
 
 <h1 align="center">Pocket Ledger</h1>
+<h3 align="center">Made by Aaditya Nilajagi</h3>
 <p align="center"><b>Know where your money goes.</b> A pocket money and savings tracker built for how students in India actually spend.</p>
 
 <p align="center">
