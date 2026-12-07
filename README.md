@@ -2,8 +2,7 @@
   <img src="pocket-ledger-icon.png" width="110" alt="Pocket Ledger logo" />
 </p>
 
-<h1 align="center">Pocket Ledger</h1>
-<h3 align="center">Made by Aaditya Nilajagi</h3>
+<h1 align="center">Pocket Ledger</h1> <h4 align="center">Made by Aaditya Nilajagi</h4>
 <p align="center"><b>Know where your money goes.</b> A pocket money and savings tracker built for how students in India actually spend.</p>
 
 <p align="center">
