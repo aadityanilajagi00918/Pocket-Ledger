@@ -21,7 +21,7 @@
 
 ## About this project
 
-**Pocket Ledger is my named version of MoneyWise, Made by Aaditya Nilajagi.** It is my entry for the **IAIB 2026 screening hackathon**, built for the problem statement **"MoneyWise: Pocket Money and Savings Tracker"**.
+**Pocket Ledger is my named version of MoneyWise, Made by Aaditya Nilajagi.** It is my entry for the **IAIB 2026 by Upgrad School Of Tech(UGSOT)**, built for the problem statement **"MoneyWise: Pocket Money and Savings Tracker"**.
 
 The problem statement asks for a browser-based tracker that helps students record pocket money received and money spent, understand their spending by category, and make progress towards a savings goal with a target date. It requires six features (F1 to F6), a dashboard with totals, a category chart and goal progress, and smart alerts such as "Save Rs 55 a day to reach your goal in 20 days." Pocket Ledger does all of this, plus the optional bonus ideas: a monthly budget, a no-spend streak, savings milestones and badges, and a money coach that uses the student's own data.
 
