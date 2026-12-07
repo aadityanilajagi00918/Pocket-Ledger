@@ -215,7 +215,7 @@ flowchart TB
 | Charts and icons | Hand-written inline SVG | Works offline, no image or font downloads |
 | Storage | `localStorage` (key `pocketledger.v1`) with a backup copy | Data stays on the device, no server needed |
 | Money Coach | Rule-based matching on your own data | No API key, nothing sent anywhere, honest about what it is |
-| Design | Flat, light fintech look (jade on alabaster), phone first | Readable at 320px wide, 44px touch targets, meaning never shown by colour alone |
+| Design | Flat, light fintech look, phone first | Readable at 320px wide, 44px touch targets, meaning never shown by colour alone |
 | Hosting (demo) | GitHub Pages | Free, static, opens in seconds with no login |
 
 ## Tools used
