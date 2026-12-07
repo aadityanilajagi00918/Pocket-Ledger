@@ -222,7 +222,7 @@ flowchart TB
 
 As the problem statement asks, every tool used is listed here.
 
-* **Claude (Anthropic):** AI assistant used to plan, write, test and document the app.
+* **Claude (Anthropic):** AI assistant used to plan, write, test, edit & make the demo video and document the app.
 * **Libraries and frameworks:** none. No CDNs, packages or external fonts.
 * **GitHub and GitHub Pages:** code hosting and the live link.
 * **Google Chrome with Playwright:** used to capture the screenshots in this README.
