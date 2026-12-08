@@ -227,6 +227,8 @@ As the problem statement asks, every tool used is listed here.
 * **GitHub and GitHub Pages:** code hosting and the live link.
 * **Google Chrome with Playwright:** used to capture the screenshots in this README.
 * **Gemini:** Used to create the logo of the app.
+* **Voice Recorder:** recorded the voiceover for the demo video
+* **Inter font:** (free under the SIL Open Font License) – used for the on-screen text in the demo video
 
 <!-- Add any other tool you used, such as a video editor, a screen recorder, or the tool used to make the logo. -->
 
