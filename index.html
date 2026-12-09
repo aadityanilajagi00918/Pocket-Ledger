@@ -8086,7 +8086,7 @@ html.a11y-calm .confetti { display: none; }
       title: "How interest helps savings grow",
       paras: ["Interest is money the bank pays you for keeping money with it. With compound interest you also earn interest on past interest, so savings grow faster the longer you leave them.", "For example, " + formatINR(100000) + " at 7% a year becomes about " + formatINR(107000) + " after one year and about " + formatINR(140300) + " after five years if you never touch it."],
       steps: ["A recurring deposit (RD) lets you put in a small fixed amount every month.", "Start early: time matters more than the amount.", "This is general information, not financial advice. Talk to a parent before opening any deposit."] },
-    { id: "invest", keys: ["invest", "investing", "investment", "stocks", "shares", "mutual fund", "mutual funds", "sip", "crypto", "bitcoin", "trading"],
+    { id: "invest", keys: ["invest", "investing", "investment", "stock", "stocks", "share market", "stock market", "shares", "mutual fund", "mutual funds", "sip", "crypto", "bitcoin", "trading"],
       title: "About investing",
       paras: ["Investing can grow money over many years but can also lose value. Students under 18 cannot invest on their own in India, and anything promising quick, sure profits is a red flag.", "The best first steps are saving regularly, keeping an emergency fund and learning how markets work."],
       steps: ["Learn the basics with a parent: what a mutual fund and a SIP are.", "Never put money into crypto or trading apps a friend or influencer pushes.", "This coach gives general information only, not investment advice."] },
@@ -8130,6 +8130,18 @@ html.a11y-calm .confetti { display: none; }
       title: "Pay later, EMIs and credit",
       paras: ["Pay later and EMI offers make things feel cheaper than they are. Missed payments add fees and can follow you for years."],
       steps: ["If you cannot pay for it today, you cannot afford it yet. Save for it instead.", "Never download loan apps. Many are unsafe and charge huge interest.", "Talk to a parent before agreeing to any EMI."] },
+    { id: "insurance", keys: ["insurance", "insure", "insured", "health insurance", "life insurance", "phone insurance"],
+      title: "About insurance",
+      paras: ["Insurance is something adults usually arrange for the family, such as health or vehicle cover. It is not something a student needs to buy alone.", "If you are wondering about it, for example for a new phone, talk to a parent first."],
+      steps: ["Ask a parent what cover the family already has.", "Be careful of add-on insurance offered at checkout. It is often not needed.", "This coach gives general information only, not insurance advice."] },
+    { id: "tax", keys: ["tax", "taxes", "income tax", "gst", "itr", "tds"],
+      title: "About tax",
+      paras: ["Students usually do not pay income tax, because pocket money and small gifts from family are not taxed like a salary.", "GST is already included in the prices you pay in shops and online, so there is nothing extra for you to file."],
+      steps: ["If you start earning regularly, ask a parent how tax works for your family.", "This coach gives general information only, not tax advice."] },
+    { id: "gambling", keys: ["betting", "bet", "bets", "gamble", "gambling", "fantasy cricket", "fantasy league", "fantasy sports", "dream11", "dream 11", "real money game", "real money games", "real-money games", "real-money game", "satta", "casino", "rummy", "poker"],
+      title: "Betting and real-money games",
+      paras: ["Real-money games, fantasy apps and betting are not a way for students to earn. Most people who play lose money, and the apps are built to keep you playing.", "Many of these apps are only for adults, and betting or satta can be illegal."],
+      steps: ["Keep your pocket money for your goals, not for games that ask you to pay to play.", "If friends push you to join, it is fine to say no.", "If you or a friend is losing money on these, talk to a parent or someone you trust."] },
     { id: "inflation", keys: ["inflation", "prices going up", "everything is expensive", "price rise"],
       title: "What inflation means",
       paras: ["Inflation means prices slowly rise over time. A samosa that cost " + formatINR(1000) + " a few years ago may cost " + formatINR(1500) + " now.", "That is why savings kept for years should earn interest in a bank instead of sitting as cash."],
@@ -8505,6 +8517,14 @@ html.a11y-calm .confetti { display: none; }
     check("Coach: tip topic for festivals", parseQuestion("tips for diwali spending").topic, "festival");
     check("Coach: tip topic for UPI safety", parseQuestion("someone asked for my upi pin").topic, "upi");
     check("Coach: afford still works", parseQuestion("can I afford 900").intent, "afford");
+    check("Coach: stock question is investing, not afford", parseQuestion("Which stock should I buy?").topic, "invest");
+    check("Coach: insurance gets a general answer", parseQuestion("Should I buy insurance?").topic, "insurance");
+    check("Coach: tax is not a savings plan", parseQuestion("How do I save tax?").topic, "tax");
+    check("Coach: fantasy cricket warns", parseQuestion("Should I play fantasy cricket for money?").topic, "gambling");
+    check("Coach: betting is not earning", parseQuestion("Is betting a good way to earn?").topic, "gambling");
+    check("Coach: loan to buy gives the credit warning", parseQuestion("Should I take a loan to buy a phone?").topic, "bnpl");
+    check("Coach: who owes me still lists loans", parseQuestion("who owes me money").intent, "loans");
+    check("Coach: emergency fund is not investing", parseQuestion("how is my emergency fund").topic === "invest", false);
     check("Coach: category spend still works", parseQuestion("how much did I spend on travel this month").intent, "category_spend");
     check("Coach: canteen spending stays a data question", parseQuestion("how much did I spend in the canteen this week").intent, "category_spend");
     check("Coach: earning money is a tip, not a badge", parseQuestion("how to earn money as a student").topic, "earn");
@@ -9213,7 +9233,7 @@ html.a11y-calm .confetti { display: none; }
     if (m) {
       const r = (/(\d+(?:\.\d+)?) ?(?:%|percent)/.exec(t) || [])[1];
       const rate = r ? Number(r) : 7;
-      return { title: "Money doubles in about " + Math.round(72 / rate) + " years at " + rate + "%", paras: ["The rule of 72: divide 72 by the yearly interest rate to find roughly how many years money takes to double. At " + rate + "% that is about " + Math.round((72 / rate) * 10) / 10 + " years."], steps: ["Try: double my money at 6%"], note: "Calculator" };
+      return { title: "Money doubles in about " + Math.round(72 / rate) + " years at " + rate + "%", paras: ["The rule of 72: divide 72 by the yearly interest rate to find roughly how many years money takes to double. At " + rate + "% that is about " + Math.round((72 / rate) * 10) / 10 + " years.", "Rates are examples, not promises. Real returns change and can be lower."], steps: ["Try: double my money at 6%"], note: "Calculator" };
     }
     m = /\b(\d+(?:\.\d+)?) ?(?:%|percent) of (?:rs |₹)?(\d+(?:\.\d+)?)\b/.exec(t);
     if (m) {
@@ -10228,7 +10248,7 @@ html.a11y-calm .confetti { display: none; }
     const paras = ["You spend about " + formatINR(daily * 100) + " a day on " + top.category.name + " (last " + plural(ctx.daysTracked, "day") + ")." + (ctx.daysTracked < LIMITS.PACE_MIN_DAYS ? " Based on only " + plural(ctx.daysTracked, "day") + " so far, so treat it as a rough guide." : "")];
     if (g.state === "active" && g.perDayRupees > 0) {
       const daysCloser = Math.floor(weekly / g.perDayRupees);
-      paras.push("Cutting " + top.category.name + " by " + formatINR(cut * 100) + " a day would save " + formatINR(weekly * 100) + " a week. That covers about " + plural(daysCloser, "day") + " of your " + formatINR(g.perDayRupees * 100) + " daily target, so you get there sooner.");
+      paras.push("Cutting " + top.category.name + " by " + formatINR(cut * 100) + " a day would save " + formatINR(weekly * 100) + " a week. That covers " + (daysCloser < 1 ? "less than a day" : "about " + plural(daysCloser, "day")) + " of your " + formatINR(g.perDayRupees * 100) + " daily target, so you get there sooner.");
     } else {
       paras.push("Cutting " + top.category.name + " by " + formatINR(cut * 100) + " a day would save " + formatINR(weekly * 100) + " a week toward the " + formatINR(g.remaining) + " you still need.");
     }
@@ -10488,6 +10508,21 @@ html.a11y-calm .confetti { display: none; }
     return result;
   }
 
+  /* Questions about investing, insurance, tax, gambling or borrowing to buy get a general safety answer
+     before any other rule, so words such as "buy" or "save" never route them to the affordability check or
+     a savings plan. Returns a tip topic id, or "". */
+  function safetyTopic(text, has) {
+    const fantasy = has(["fantasy cricket", "fantasy league", "fantasy team", "fantasy app", "fantasy game", "fantasy sports"]) || (has(["fantasy"]) && has(["money", "earn", "win", "winning", "play", "cash", "app"]));
+    if (fantasy || has(["betting", "bet", "bets", "gamble", "gambling", "dream11", "dream 11", "real money game", "real money games", "real-money", "satta", "casino", "rummy", "poker"])) return "gambling";
+    const fund = has(["fund", "funds"]) && !has(["emergency", "emergency fund", "rainy day"]);
+    const share = has(["share", "shares"]) && has(["buy", "sell", "market", "price", "invest", "investing", "trading", "which share", "which shares"]);
+    if (fund || share || has(["stock", "stocks", "stock market", "share market", "mutual fund", "mutual funds", "sip", "sips", "crypto", "bitcoin", "invest", "investing", "investment", "investments", "trading"])) return "invest";
+    if (has(["insurance", "insure", "insured"])) return "insurance";
+    if (has(["tax", "taxes", "income tax", "gst", "itr", "tds"])) return "tax";
+    if (has(["loan", "loans"]) && has(["buy", "buying", "purchase", "should", "take a loan", "get a loan", "emi"]) && !has(["give a loan", "lend", "lent", "friend asked"])) return "bnpl";
+    return "";
+  }
+
   /* The rules behind parseQuestion, on text that is already cleaned up. */
   function parseQuestionText(text) {
     const has = (words) => words.some((w) => text.indexOf(" " + w + " ") !== -1 || (w.indexOf(" ") !== -1 && text.indexOf(w) !== -1));
@@ -10499,6 +10534,8 @@ html.a11y-calm .confetti { display: none; }
       if (!category && has(CATEGORY_WORDS[id])) category = id;
     });
     const out = (intent) => ({ intent, amountPaise, category, range });
+    const safety = safetyTopic(text, has);
+    if (safety) return Object.assign(out("tip_topic"), { topic: safety });
     const asked = auditIntent(text, has, range);
     if (asked) return out(asked);
     const app = appIntent(text, has);
