@@ -77,7 +77,7 @@ Pocket Ledger turns every rupee in or out into a quick entry, then answers the q
 | | |
 |-|-|
 | **Live link, try it yourself** | https://aadityanilajagi00918.github.io/Pocket-Ledger |
-| **Demo video** | https://youtu.be/cOF1ZCkpo1g |
+| **Demo video** | https://youtu.be/JBEJ2Fruce4 |
 | **Run locally** | See [Local setup](#local-setup) below |
 
 The live link opens straight away, with no login, sign-up or password, on a phone or a laptop.
